@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마감노트 DueNote</title>
+  <meta name="description" content="흩어진 과제·시험 마감을 한곳에 모아 D-day 순으로 보여 주는 웹앱">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>마감노트 <span class="en">DueNote</span></h1>
+      <p class="sub">흩어진 과제·시험 마감을 한곳에, 급한 순서대로.</p>
+      <!-- R10 요약 현황 -->
+      <section class="summary" aria-label="요약 현황">
+        <div class="stat"><span class="num" id="statPending">0</span><span class="lbl">남은 일</span></div>
+        <div class="stat urgent"><span class="num" id="statUrgent">0</span><span class="lbl">임박(3일 이내)</span></div>
+        <div class="stat overdue"><span class="num" id="statOverdue">0</span><span class="lbl">마감 지남</span></div>
+      </section>
+    </header>
+
+    <p id="storageWarning" class="warning" role="alert" hidden></p>
+
+    <!-- R01 등록 / R07 수정 -->
+    <section class="card">
+      <h2 id="formTitle">마감 추가하기</h2>
+      <form id="itemForm" novalidate>
+        <div class="grid">
+          <label><span>과목 <span class="req">*</span></span>
+            <input id="fSubject" name="subject" maxlength="30" autocomplete="off" placeholder="예: 프로젝트관리">
+          </label>
+          <label class="wide"><span>제목 <span class="req">*</span></span>
+            <input id="fTitle" name="title" maxlength="60" autocomplete="off" placeholder="예: MVP 웹앱 제출">
+          </label>
+          <label>유형
+            <select id="fType" name="type">
+              <option>과제</option><option>시험</option><option>발표</option><option>기타</option>
+            </select>
+          </label>
+          <label><span>마감일 <span class="req">*</span></span>
+            <input id="fDate" name="date" type="date">
+          </label>
+          <label>마감 시각
+            <input id="fTime" name="time" type="time">
+          </label>
+        </div>
+        <p class="hint">시각을 비우면 그날 23:59 마감으로 저장돼요.</p>
+        <p id="formError" class="error" role="alert" aria-live="assertive"></p>
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="primary">추가</button>
+          <button type="button" id="cancelBtn" hidden>취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- R09 과목 필터 -->
+    <section class="filter">
+      <label>과목
+        <select id="subjectFilter"><option value="">전체</option></select>
+      </label>
+    </section>
+
+    <!-- R02~R04, R06~R08 남은 일 -->
+    <section>
+      <h2>남은 일</h2>
+      <ul id="pendingList" class="list"></ul>
+      <p id="emptyPending" class="empty" hidden>남은 마감이 없어요. 위에서 새 마감을 추가해 보세요.</p>
+    </section>
+
+    <!-- R06 완료 -->
+    <section>
+      <h2>완료 <span id="doneCount" class="count">(0)</span></h2>
+      <ul id="doneList" class="list done"></ul>
+    </section>
+
+    <footer class="foot">
+      기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 함께 사라져요.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
